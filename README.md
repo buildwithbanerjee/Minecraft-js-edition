@@ -45,7 +45,7 @@ npx cf deploy
 
 ## Deployment
 
-GitHub Pages has been removed. The workflow at `.github/workflows/cloudflare-workers.yml` validates pull requests and deploys `main` to Cloudflare Workers.
+GitHub Pages has been removed. The workflow at `.github/workflows/pages.yml` validates pull requests and deploys `main` to Cloudflare Workers.
 
 Add a repository Actions secret named `CLOUDFLARE_API_TOKEN` with permission to deploy Workers and read the bound KV namespace. The Cloudflare account ID and resource bindings are configured in `cloudflare.config.ts`.
 
