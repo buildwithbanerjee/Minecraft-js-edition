@@ -1,61 +1,75 @@
-<div class="joystick">
-  <button id="action-front" class="joystick-button front" role="div">🔼</button>
-  <button id="action-left" class="joystick-button left" role="div">◀️</button>
-  <button id="action-right" class="joystick-button right" role="div">▶️</button>
-  <button id="action-back" class="joystick-button back" role="div">🔽</button>
-  <button id="action-mode" class="joystick-button mode" role="div">⏹️</button>
-  <button id="action-up" class="joystick-button up" role="div">🔼</button>
-  <button id="action-down" class="joystick-button down hidden" role="div">
-    🔽
-  </button>
+<div class="joystick" aria-label="Touch controls">
+  <div class="move-pad" aria-label="Movement">
+    <button id="action-front" class="joystick-button front" type="button" aria-label="Move forward">▲</button>
+    <button id="action-left" class="joystick-button left" type="button" aria-label="Move left">◀</button>
+    <button id="action-right" class="joystick-button right" type="button" aria-label="Move right">▶</button>
+    <button id="action-back" class="joystick-button back" type="button" aria-label="Move backward">▼</button>
+    <button id="action-mode" class="joystick-button mode" type="button" aria-label="Toggle fly mode">✦</button>
+  </div>
+  <div class="action-pad" aria-label="Actions">
+    <button id="action-up" class="joystick-button up" type="button" aria-label="Jump or fly up">⬆</button>
+    <button id="action-down" class="joystick-button down hidden" type="button" aria-label="Fly down">⬇</button>
+  </div>
 </div>
 
 <style>
   .joystick {
     position: fixed;
-    bottom: 0;
+    z-index: 5;
+    inset: auto 0 max(12px, env(safe-area-inset-bottom)) 0;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+    pointer-events: none;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+  .move-pad {
     display: grid;
-    width: 100%;
-    grid-template-columns: repeat(auto-fill, 50px);
-    grid-template-rows: repeat(3, 1fr);
-    gap: 10px;
-    padding: 10px;
+    grid-template-columns: repeat(3, 54px);
+    grid-template-rows: repeat(3, 54px);
+    gap: 5px;
+    pointer-events: auto;
+  }
+  .action-pad {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: end;
+    pointer-events: auto;
   }
   .joystick-button {
-    width: 52px;
-    height: 50px;
-    font-size: 50px;
-    line-height: 50px;
-    padding: 0px;
-    border: none;
-    background-color: transparent;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.32);
+    border-radius: 15px;
+    color: #fff;
+    background: rgba(14, 22, 18, .62);
+    box-shadow: 0 5px 16px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 23px;
+    font-weight: 800;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
   }
-  .front {
-    grid-column: 2 / 3;
-    grid-row: 1;
+  .joystick-button:active {
+    background: rgba(76, 145, 67, .88);
+    transform: scale(.96);
   }
-  .left {
-    grid-column: 1 / 2;
-    grid-row: 2;
-  }
-  .right {
-    grid-column: 3 / 4;
-    grid-row: 2;
-  }
-  .back {
-    grid-column: 2 / 3;
-    grid-row: 3;
-  }
-  .mode {
-    grid-column: 2 / 3;
-    grid-row: 2;
-  }
-  .up {
-    grid-column: -3 / -2;
-    grid-row: 2;
-  }
-  .down {
-    grid-column: -3 / -2;
-    grid-row: 3;
+  .front { grid-column: 2; grid-row: 1; }
+  .left { grid-column: 1; grid-row: 2; }
+  .right { grid-column: 3; grid-row: 2; }
+  .back { grid-column: 2; grid-row: 3; }
+  .mode { grid-column: 2; grid-row: 2; font-size: 19px; }
+  .up, .down { width: 62px; height: 62px; border-radius: 50%; font-size: 25px; }
+  .down { background: rgba(80, 105, 160, .72); }
+  @media (max-width: 380px) {
+    .move-pad { grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); gap: 4px; }
+    .joystick-button { width: 46px; height: 46px; border-radius: 13px; font-size: 20px; }
+    .up, .down { width: 54px; height: 54px; }
   }
 </style>
