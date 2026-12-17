@@ -10,6 +10,7 @@ import * as THREE from 'three'
 
 export default class UI {
   constructor(terrain: Terrain, control: Control) {
+    this.gameControl = control
     this.fps = new FPS()
     this.bag = new Bag()
     this.joystick = new Joystick(control)
@@ -25,7 +26,7 @@ export default class UI {
       this.pauseButton.textContent = 'Ⅱ'
       this.pauseButton.setAttribute('aria-label', 'Pause game')
       this.pauseButton.addEventListener('click', () => {
-        control.velocity.set(0, 0, 0)
+        this.gameControl.velocity.set(0, 0, 0)
         control.downKeys = { a: false, d: false, w: false, s: false }
         this.onPause()
       })
@@ -174,7 +175,7 @@ export default class UI {
   crossHair = document.createElement('div')
 
   play = document.querySelector('#play')
-  control = document.querySelector('#control')
+  gameControl: Control
   setting = document.querySelector('#setting')
   feature = document.querySelector('#feature')
   back = document.querySelector('#back')
