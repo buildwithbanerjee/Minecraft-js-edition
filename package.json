@@ -1,19 +1,27 @@
 {
   "name": "minecraft-js-edition",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
   "license": "MIT",
   "author": "Aniket Banerjee",
-  "description": "A touch-first browser voxel sandbox built with Three.js and TypeScript",
+  "description": "A touch-first browser voxel sandbox with Cloudflare Workers backend and Workers AI",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --port 8080",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "cf:dev": "cf dev",
+    "cf:build": "cf build",
+    "deploy": "cf deploy"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "@cloudflare/workers-types": "^5.20261214.1",
     "@types/three": "^0.137.0",
-    "typescript": "^4.5.5",
-    "vite": "^2.8.0"
+    "cf": "^1.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4"
   },
   "dependencies": {
     "three": "^0.137.0"
