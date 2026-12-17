@@ -210,3 +210,11 @@ button { -webkit-tap-highlight-color: transparent; }
   .button { display: inline-block; width: calc(50% - 8px); min-height: 38px; margin: 4px; padding: 8px; }
   .menu-note { margin-top: 8px; }
 }
+
+.mobile-pause {
+  position: fixed; z-index: 6; top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right)); width: 40px; height: 40px;
+  border: 1px solid rgba(255,255,255,.3); border-radius: 12px;
+  color: #fff; background: rgba(0,0,0,.48); font-size: 17px;
+  touch-action: manipulation; backdrop-filter: blur(8px);
+}
