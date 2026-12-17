@@ -208,7 +208,7 @@ export default class UI {
   }
 
   onPause = () => {
-    control.velocity.set(0, 0, 0)
+    this.gameControl.velocity.set(0, 0, 0)
     this.menu?.classList.remove('hidden')
     this.crossHair.classList.add('hidden')
     this.save && (this.save.innerHTML = 'Save & Exit')
