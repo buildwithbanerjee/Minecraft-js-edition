@@ -90,6 +90,20 @@ export default class Joystick {
     this.initButton({ actionKey: ActionKey.UP, key: ' ' })
     this.initButton({ actionKey: ActionKey.DOWN, key: 'Shift' })
 
+    const slots = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('.mobile-slot')
+    )
+    slots.forEach(slot => {
+      slot.addEventListener('pointerdown', e => e.stopPropagation())
+      slot.addEventListener('pointermove', e => e.stopPropagation())
+      slot.addEventListener('click', () => {
+        const key = slot.dataset.slot
+        if (!key) return
+        this.control.changeHoldingBlockHandler({ key } as KeyboardEvent)
+        slots.forEach(item => item.classList.toggle('selected', item === slot))
+      })
+    })
+
     document.addEventListener('pointermove', e => {
       if (this.pageX !== 0 || this.pageY !== 0) {
         this.euler.setFromQuaternion(this.control.camera.quaternion)
