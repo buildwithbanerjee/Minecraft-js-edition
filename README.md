@@ -54,3 +54,4 @@ In the repository settings, set **Pages → Build and deployment → Source → 
 ## Attribution and license
 
 This repository is a derivative/rework of [Vyse12138/minecraft-threejs](https://github.com/Vyse12138/minecraft-threejs). The original project copyright and MIT license are retained in [LICENSE](./LICENSE). This rework preserves the required MIT attribution.
+
