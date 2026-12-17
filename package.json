@@ -1,9 +1,9 @@
 {
-  "name": "minecraft-threejs",
-  "version": "0.0.0",
+  "name": "minecraft-js-edition",
+  "version": "0.1.0",
   "license": "MIT",
-  "author": "Yulei Zhu",
-  "description": "Minecraft clone made with Three.js and TypeScript",
+  "author": "Aniket Banerjee",
+  "description": "A touch-first browser voxel sandbox built with Three.js and TypeScript",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

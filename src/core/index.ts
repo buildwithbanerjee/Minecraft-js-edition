@@ -3,7 +3,11 @@ import * as THREE from 'three'
 export default class Core {
   constructor() {
     this.camera = new THREE.PerspectiveCamera()
-    this.renderer = new THREE.WebGLRenderer()
+    this.renderer = new THREE.WebGLRenderer({
+      antialias: false,
+      alpha: false,
+      powerPreference: 'low-power'
+    })
     this.scene = new THREE.Scene()
     this.initScene()
     this.initRenderer()
@@ -12,16 +16,15 @@ export default class Core {
 
   camera: THREE.PerspectiveCamera
   scene: THREE.Scene
-  renderer: THREE.Renderer
+  renderer: THREE.WebGLRenderer
 
   initCamera = () => {
-    this.camera.fov = 50
+    this.camera.fov = 70
     this.camera.aspect = window.innerWidth / window.innerHeight
-    this.camera.near = 0.01
-    this.camera.far = 500
+    this.camera.near = 0.1
+    this.camera.far = 320
     this.camera.updateProjectionMatrix()
     this.camera.position.set(8, 50, 8)
-
     this.camera.lookAt(100, 30, 100)
 
     window.addEventListener('resize', () => {
@@ -50,7 +53,16 @@ export default class Core {
   }
 
   initRenderer = () => {
+    const mobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(
+      navigator.userAgent
+    )
+    // Rendering at native 2x/3x DPR is expensive on entry-level phones.
+    this.renderer.setPixelRatio(
+      mobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5)
+    )
     this.renderer.setSize(window.innerWidth, window.innerHeight)
+    this.renderer.domElement.id = 'game-canvas'
+    this.renderer.domElement.setAttribute('aria-label', '3D game world')
     document.body.appendChild(this.renderer.domElement)
 
     window.addEventListener('resize', () => {

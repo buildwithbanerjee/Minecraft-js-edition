@@ -30,23 +30,15 @@ export default class Joystick {
   clickTimeout?: ReturnType<typeof setTimeout>
   clickInterval?: ReturnType<typeof setInterval>
   hold = false
+  initialized = false
 
-  // emit keyboard event
-  private emitKeyboardEvent = (key: string) => {
-    return {
-      key
-    } as KeyboardEvent
-  }
+  private emitKeyboardEvent = (key: string) => ({ key } as KeyboardEvent)
 
-  // emit click event
-  private emitClickEvent = (button: number) => {
-    return {
-      button,
-      preventDefault: () => { }
-    } as MouseEvent
-  }
+  private emitClickEvent = (button: number) => ({
+    button,
+    preventDefault: () => {}
+  } as MouseEvent)
 
-  // init joystick button
   private initButton = ({
     actionKey,
     key
@@ -56,19 +48,24 @@ export default class Joystick {
   }) => {
     const button = document.querySelector(
       `#action-${actionKey}`
-    ) as HTMLButtonElement
-    button.addEventListener('pointermove', e => {
-      e.stopPropagation()
-    })
+    ) as HTMLButtonElement | null
+    if (!button) return
+
+    button.addEventListener('pointermove', e => e.stopPropagation())
     button.addEventListener('pointerdown', e => {
+      e.preventDefault()
       this.control.setMovementHandler(this.emitKeyboardEvent(key))
+      button.setPointerCapture(e.pointerId)
       e.stopPropagation()
     })
-    button.addEventListener('pointerup', e => {
+    const release = (e: PointerEvent) => {
       this.control.resetMovementHandler(this.emitKeyboardEvent(key))
       e.stopPropagation()
-    })
-    // extra config for mode switch button
+    }
+    button.addEventListener('pointerup', release)
+    button.addEventListener('pointercancel', release)
+    button.addEventListener('lostpointercapture', release)
+
     if (actionKey === ActionKey.MODE && key === 'q') {
       this.initButton({ actionKey: ActionKey.MODE, key: ' ' })
       button.addEventListener('pointerdown', () => {
@@ -82,6 +79,8 @@ export default class Joystick {
   }
 
   init = () => {
+    if (this.initialized) return
+    this.initialized = true
     htmlToDom(UI)
 
     this.initButton({ actionKey: ActionKey.FRONT, key: 'w' })
@@ -92,12 +91,25 @@ export default class Joystick {
     this.initButton({ actionKey: ActionKey.UP, key: ' ' })
     this.initButton({ actionKey: ActionKey.DOWN, key: 'Shift' })
 
-    // camera control
+    const slots = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('.mobile-slot')
+    )
+    slots.forEach(slot => {
+      slot.addEventListener('pointerdown', e => e.stopPropagation())
+      slot.addEventListener('pointermove', e => e.stopPropagation())
+      slot.addEventListener('click', () => {
+        const key = slot.dataset.slot
+        if (!key) return
+        this.control.changeHoldingBlockHandler({ key } as KeyboardEvent)
+        slots.forEach(item => item.classList.toggle('selected', item === slot))
+      })
+    })
+
     document.addEventListener('pointermove', e => {
       if (this.pageX !== 0 || this.pageY !== 0) {
         this.euler.setFromQuaternion(this.control.camera.quaternion)
-        this.euler.y -= 0.01 * (e.pageX - this.pageX)
-        this.euler.x -= 0.01 * (e.pageY - this.pageY)
+        this.euler.y -= 0.006 * (e.pageX - this.pageX)
+        this.euler.x -= 0.006 * (e.pageY - this.pageY)
         this.euler.x = Math.max(
           -Math.PI / 2,
           Math.min(Math.PI / 2, this.euler.x)
@@ -109,8 +121,8 @@ export default class Joystick {
       this.clickTimeout && clearTimeout(this.clickTimeout)
     })
 
-    // click control
     document.addEventListener('pointerdown', e => {
+      if ((e.target as HTMLElement).closest('.joystick, .mobile-pause, .menu, .features, .settings, .button')) return
       this.clickX = e.pageX
       this.clickY = e.pageY
 
@@ -119,19 +131,33 @@ export default class Joystick {
           this.control.mousedownHandler(this.emitClickEvent(0))
           this.clickInterval = setInterval(() => {
             this.control.mousedownHandler(this.emitClickEvent(0))
-          }, 333)
+          }, 450)
           this.hold = true
         }
-      }, 500)
+      }, 450)
     })
 
     document.addEventListener('pointerup', e => {
       this.clickTimeout && clearTimeout(this.clickTimeout)
       this.clickInterval && clearInterval(this.clickInterval)
+      if ((e.target as HTMLElement).closest('.joystick, .mobile-pause, .menu, .features, .settings, .button')) {
+        this.hold = false
+        this.pageX = 0
+        this.pageY = 0
+        return
+      }
 
       if (!this.hold && e.pageX === this.clickX && e.pageY === this.clickY) {
         this.control.mousedownHandler(this.emitClickEvent(2))
       }
+      this.hold = false
+      this.pageX = 0
+      this.pageY = 0
+    })
+
+    document.addEventListener('pointercancel', () => {
+      this.clickTimeout && clearTimeout(this.clickTimeout)
+      this.clickInterval && clearInterval(this.clickInterval)
       this.hold = false
       this.pageX = 0
       this.pageY = 0
