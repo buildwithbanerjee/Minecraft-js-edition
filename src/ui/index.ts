@@ -24,7 +24,11 @@ export default class UI {
       this.pauseButton.type = 'button'
       this.pauseButton.textContent = 'Ⅱ'
       this.pauseButton.setAttribute('aria-label', 'Pause game')
-      this.pauseButton.addEventListener('click', () => this.onPause())
+      this.pauseButton.addEventListener('click', () => {
+        control.velocity.set(0, 0, 0)
+        control.downKeys = { a: false, d: false, w: false, s: false }
+        this.onPause()
+      })
       document.body.appendChild(this.pauseButton)
     }
 
