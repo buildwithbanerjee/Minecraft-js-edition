@@ -29,11 +29,21 @@
           <button id="play" class="button primary">Start Game</button>
           <button id="save" class="button">Load World</button>
           <button id="setting" class="button">Settings</button>
+          <button id="world-architect" class="button">AI World Architect</button>
           <button id="feature" class="button">How to Play</button>
           <button id="exit" class="button">Back to Menu</button>
           <p class="menu-note">Browser sandbox · No install required</p>
         </div>
         <footer class="footer">An independent browser voxel project · Built with Three.js</footer>
+      </section>
+
+      <section class="world-architect hidden" aria-label="AI World Architect">
+        <h2>AI World Architect</h2>
+        <p>Describe a world and let the AI sketch its biome, landmarks and atmosphere.</p>
+        <textarea id="world-prompt" maxlength="600" placeholder="A misty bamboo valley with abandoned temples and glowing caves..." aria-label="Describe your world"></textarea>
+        <button id="generate-world-idea" class="button primary">Generate World Concept</button>
+        <div id="world-idea-result" role="status" aria-live="polite">Your world concept will appear here.</div>
+        <button id="world-architect-back" class="button">Back</button>
       </section>
 
       <section class="features hidden" aria-label="How to play">
