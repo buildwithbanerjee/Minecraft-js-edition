@@ -55,6 +55,7 @@ export default class Joystick {
     button.addEventListener('pointerdown', e => {
       e.preventDefault()
       this.control.setMovementHandler(this.emitKeyboardEvent(key))
+      button.setPointerCapture(e.pointerId)
       e.stopPropagation()
     })
     const release = (e: PointerEvent) => {
@@ -121,7 +122,7 @@ export default class Joystick {
     })
 
     document.addEventListener('pointerdown', e => {
-      if ((e.target as HTMLElement).closest('.joystick')) return
+      if ((e.target as HTMLElement).closest('.joystick, .mobile-pause, .menu, .features, .settings, .button')) return
       this.clickX = e.pageX
       this.clickY = e.pageY
 
@@ -137,9 +138,14 @@ export default class Joystick {
     })
 
     document.addEventListener('pointerup', e => {
-      if ((e.target as HTMLElement).closest('.joystick')) return
       this.clickTimeout && clearTimeout(this.clickTimeout)
       this.clickInterval && clearInterval(this.clickInterval)
+      if ((e.target as HTMLElement).closest('.joystick, .mobile-pause, .menu, .features, .settings, .button')) {
+        this.hold = false
+        this.pageX = 0
+        this.pageY = 0
+        return
+      }
 
       if (!this.hold && e.pageX === this.clickX && e.pageY === this.clickY) {
         this.control.mousedownHandler(this.emitClickEvent(2))
