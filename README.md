@@ -26,7 +26,7 @@ No app installation or backend server is required for the single-player build.
 - Drag across the world to look around.
 - Hold a block to break it; tap a face to place the selected block.
 - Use the left pad to move, the right button to jump, and the top hotbar to choose a block.
-- Tap the pause control in the upper-right corner to open the in-game menu.
+- Tap the pause control in the upper-right corner to open the in-game menu. Movement is cancelled when the pause menu opens.
 
 ## Development
 
