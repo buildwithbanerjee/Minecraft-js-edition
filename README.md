@@ -1,57 +1,58 @@
 # Minecraft JS Edition
 
-A browser-first voxel sandbox built with Three.js and TypeScript. The project is being reworked around touch controls, low-end Android devices, and static hosting.
+A browser-first voxel sandbox built with Three.js and TypeScript, configured for Cloudflare Workers and Android browsers.
 
 ## Play
 
-After GitHub Pages is enabled with **GitHub Actions** as the deployment source, the game will be available at:
+The game is deployed as a Cloudflare Worker with Workers Static Assets. Once the first deployment completes, use the `workers.dev` URL shown in the Cloudflare dashboard. No app installation is required.
 
-`https://buildwithbanerjee.github.io/Minecraft-js-edition/`
+## Game foundation
 
-No app installation or backend server is required for the single-player build.
-
-## Current foundation
-
-- First-person 3D voxel world.
-- Procedural terrain generation in a Web Worker.
+- First-person 3D voxel world with procedural terrain generation in a Web Worker.
 - Block placement and destruction.
 - Collision, movement, jumping and flight mode.
 - Local save/load using browser storage.
 - Android touch movement, look, action buttons and block hotbar.
 - Low-power renderer settings and reduced mobile pixel ratio.
-- Relative asset paths for GitHub Pages project hosting.
 
-## Mobile controls
+## Cloudflare features
 
-- Drag across the world to look around.
-- Hold a block to break it; tap a face to place the selected block.
-- Use the left pad to move, the right button to jump, and the top hotbar to choose a block.
-- Tap the pause control in the upper-right corner to open the in-game menu. Movement is cancelled when the pause menu opens.
+- **Workers Static Assets** serves the Vite-built game and the Worker handles API requests.
+- **Workers AI** powers the AI World Architect endpoint using the free-tier-accessible `@cf/zai-org/glm-4.7-flash` model.
+- **Workers KV** caches repeated world-concept responses for six hours.
+- **D1 is not attached yet.** The connected Cloudflare account currently has its 10-database account limit reached. Existing databases were not reused or deleted. Cloud saves will be added after a dedicated D1 database can be provisioned.
+- No R2 bucket or R2 binding is used.
+
+### API
+
+- `GET /api/health` reports the Worker API status.
+- `POST /api/world-idea` accepts JSON `{"prompt":"A frozen pine forest with glowing caves..."}` and returns an AI-generated world concept.
+
+The AI endpoint returns a design brief only; it does not yet alter terrain generation. Repeated prompts are cached in KV.
 
 ## Development
+
+Requires Node.js 24.22 or later.
 
 ```sh
 npm install
 npm run dev
-npm run build
 npm run lint
+npm run build
+npx cf dev
+npx cf deploy
 ```
 
-## Hosting
+## Deployment
 
-The workflow at `.github/workflows/pages.yml` builds the Vite app and deploys `dist/` to GitHub Pages on every push to `main`.
+GitHub Pages has been removed. The workflow at `.github/workflows/pages.yml` validates pull requests and deploys `main` to Cloudflare Workers.
 
-In the repository settings, set **Pages → Build and deployment → Source → GitHub Actions** once.
+Add a repository Actions secret named `CLOUDFLARE_API_TOKEN` with permission to deploy Workers and read the bound KV namespace. The Cloudflare account ID and resource bindings are configured in `cloudflare.config.ts`.
 
-## Roadmap
+## Free-tier notes
 
-- Mobile gameplay and performance validation on real Android devices.
-- Reliable world slots, seed handling and save migration.
-- Better terrain streaming, chunk visibility and memory cleanup.
-- Survival systems, crafting, water and world interaction.
-- Multiplayer only after a separate hosted backend is designed. GitHub Pages itself is static hosting and cannot run the Socket.IO server.
+The architecture uses Workers Static Assets, KV and Workers AI without an R2 dependency. Cloudflare's current Free plan includes 100,000 Worker requests per day, 100,000 KV reads per day, 1,000 KV writes per day, and 10,000 Workers AI Neurons per day. Requests served directly as static assets are free. These are daily account limits, not unlimited capacity.
 
 ## Attribution and license
 
 This repository is a derivative/rework of [Vyse12138/minecraft-threejs](https://github.com/Vyse12138/minecraft-threejs). The original project copyright and MIT license are retained in [LICENSE](./LICENSE). This rework preserves the required MIT attribution.
-

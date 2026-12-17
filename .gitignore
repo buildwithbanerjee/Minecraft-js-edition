@@ -4,3 +4,7 @@ dist
 dist-ssr
 *.local
 *-lock.yaml
+
+.cloudflare/
+.dev.vars*
+.env*

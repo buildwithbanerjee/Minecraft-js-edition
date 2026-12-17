@@ -1,6 +1,8 @@
-export default {
-  // Relative asset URLs are required for GitHub Pages project sites.
-  base: './',
+import { defineConfig } from 'vite'
+import { cloudflare } from '@cloudflare/vite-plugin'
+
+export default defineConfig({
+  plugins: [cloudflare()],
   build: {
     target: 'es2019',
     chunkSizeWarningLimit: 1200,
@@ -8,4 +10,4 @@ export default {
     sourcemap: false,
     cssCodeSplit: true
   }
-}
+})
