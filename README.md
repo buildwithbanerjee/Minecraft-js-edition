@@ -21,6 +21,13 @@ No app installation or backend server is required for the single-player build.
 - Low-power renderer settings and reduced mobile pixel ratio.
 - Relative asset paths for GitHub Pages project hosting.
 
+## Mobile controls
+
+- Drag across the world to look around.
+- Hold a block to break it; tap a face to place the selected block.
+- Use the left pad to move, the right button to jump, and the top hotbar to choose a block.
+- Tap the pause control in the upper-right corner to open the in-game menu.
+
 ## Development
 
 ```sh
