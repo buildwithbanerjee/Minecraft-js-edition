@@ -28,5 +28,6 @@
   },
   "allowScripts": {
     "workerd@1.20261210.1": true
-  }
+  },
+  "packageManager": "npm@10.9.2"
 }
