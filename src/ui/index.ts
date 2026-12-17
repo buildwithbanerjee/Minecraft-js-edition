@@ -103,6 +103,8 @@ export default class UI {
     })
 
     this.generateWorldIdea?.addEventListener('click', async () => {
+      const button = this.generateWorldIdea
+      if (!button) return
       const prompt = this.worldPrompt?.value.trim() ?? ''
       if (prompt.length < 8) {
         if (this.worldIdeaResult) {
@@ -111,7 +113,6 @@ export default class UI {
         return
       }
 
-      const button = this.generateWorldIdea
       button.disabled = true
       button.textContent = 'Designing...'
       if (this.worldIdeaResult) this.worldIdeaResult.textContent = 'Sketching your world...'
