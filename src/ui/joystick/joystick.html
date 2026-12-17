@@ -1,4 +1,13 @@
 <div class="joystick" aria-label="Touch controls">
+  <div class="mobile-hotbar" aria-label="Select block">
+    <button class="mobile-slot selected" data-slot="1" type="button">1</button>
+    <button class="mobile-slot" data-slot="2" type="button">2</button>
+    <button class="mobile-slot" data-slot="3" type="button">3</button>
+    <button class="mobile-slot" data-slot="4" type="button">4</button>
+    <button class="mobile-slot" data-slot="5" type="button">5</button>
+    <button class="mobile-slot" data-slot="6" type="button">6</button>
+    <button class="mobile-slot" data-slot="7" type="button">7</button>
+  </div>
   <div class="move-pad" aria-label="Movement">
     <button id="action-front" class="joystick-button front" type="button" aria-label="Move forward">▲</button>
     <button id="action-left" class="joystick-button left" type="button" aria-label="Move left">◀</button>
@@ -25,6 +34,18 @@
     box-sizing: border-box;
     font-family: Arial, sans-serif;
   }
+  .mobile-hotbar {
+    position: fixed; left: 50%; top: max(12px, env(safe-area-inset-top));
+    transform: translateX(-50%); display: flex; gap: 4px; padding: 4px;
+    border: 1px solid rgba(255,255,255,.24); border-radius: 10px;
+    background: rgba(0,0,0,.42); pointer-events: auto;
+  }
+  .mobile-slot {
+    width: 31px; height: 31px; padding: 0; border: 1px solid rgba(255,255,255,.22);
+    border-radius: 5px; color: #fff; background: rgba(255,255,255,.08);
+    font: 700 12px monospace; touch-action: manipulation;
+  }
+  .mobile-slot.selected { outline: 2px solid #d8f6a8; background: rgba(170,220,130,.25); }
   .move-pad {
     display: grid;
     grid-template-columns: repeat(3, 54px);
@@ -68,6 +89,7 @@
   .up, .down { width: 62px; height: 62px; border-radius: 50%; font-size: 25px; }
   .down { background: rgba(80, 105, 160, .72); }
   @media (max-width: 380px) {
+    .mobile-slot { width: 28px; height: 30px; }
     .move-pad { grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); gap: 4px; }
     .joystick-button { width: 46px; height: 46px; border-radius: 13px; font-size: 20px; }
     .up, .down { width: 54px; height: 54px; }
