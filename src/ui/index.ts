@@ -91,6 +91,52 @@ export default class UI {
     this.feature?.addEventListener('click', () => {
       this.features?.classList.remove('hidden')
     })
+
+    this.worldArchitectButton?.addEventListener('click', () => {
+      this.menu?.classList.add('hidden')
+      this.worldArchitect?.classList.remove('hidden')
+    })
+
+    this.worldArchitectBack?.addEventListener('click', () => {
+      this.worldArchitect?.classList.add('hidden')
+      this.menu?.classList.remove('hidden')
+    })
+
+    this.generateWorldIdea?.addEventListener('click', async () => {
+      const prompt = this.worldPrompt?.value.trim() ?? ''
+      if (prompt.length < 8) {
+        if (this.worldIdeaResult) {
+          this.worldIdeaResult.textContent = 'Describe your world in at least 8 characters.'
+        }
+        return
+      }
+
+      const button = this.generateWorldIdea
+      button.disabled = true
+      button.textContent = 'Designing...'
+      if (this.worldIdeaResult) this.worldIdeaResult.textContent = 'Sketching your world...'
+
+      try {
+        const response = await fetch('/api/world-idea', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt })
+        })
+        const data = (await response.json()) as { idea?: string; error?: string }
+        if (!response.ok) throw new Error(data.error ?? 'World design failed.')
+        if (this.worldIdeaResult) {
+          this.worldIdeaResult.textContent = data.idea ?? 'The world designer returned no concept.'
+        }
+      } catch (error) {
+        if (this.worldIdeaResult) {
+          this.worldIdeaResult.textContent =
+            error instanceof Error ? error.message : 'World design is unavailable.'
+        }
+      } finally {
+        button.disabled = false
+        button.textContent = 'Generate World Concept'
+      }
+    })
     this.back?.addEventListener('click', () => {
       this.features?.classList.add('hidden')
     })
@@ -178,6 +224,12 @@ export default class UI {
   gameControl: Control
   setting = document.querySelector('#setting')
   feature = document.querySelector('#feature')
+  worldArchitectButton = document.querySelector<HTMLButtonElement>('#world-architect')
+  worldArchitect = document.querySelector('.world-architect')
+  worldArchitectBack = document.querySelector<HTMLButtonElement>('#world-architect-back')
+  worldPrompt = document.querySelector<HTMLTextAreaElement>('#world-prompt')
+  worldIdeaResult = document.querySelector<HTMLDivElement>('#world-idea-result')
+  generateWorldIdea = document.querySelector<HTMLButtonElement>('#generate-world-idea')
   back = document.querySelector('#back')
   exit = document.querySelector('#exit')
   save = document.querySelector('#save')
